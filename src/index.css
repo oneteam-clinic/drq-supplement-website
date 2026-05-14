@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-bone-50 text-ink-900 font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tightish text-ink-900;
+  }
+
+  ::selection {
+    background: #0B1F3A;
+    color: #FCFCFB;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-widerish text-clinic-600;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-6 bg-clinic-400;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-ink-900 px-6 py-3 text-sm font-medium text-bone-50 transition hover:bg-ink-700 focus:outline-none focus:ring-2 focus:ring-ink-700 focus:ring-offset-2 focus:ring-offset-bone-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full border border-ink-900/15 px-6 py-3 text-sm font-medium text-ink-900 transition hover:border-ink-900/40 hover:bg-ink-900/[0.03];
+  }
+
+  .card {
+    @apply rounded-2xl border border-silver-200 bg-white shadow-soft;
+  }
+
+  .card-soft {
+    @apply rounded-2xl border border-silver-100 bg-bone-50;
+  }
+
+  .divider-line {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-silver-200 to-transparent;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-clinic-200 bg-clinic-50 px-3 py-1 text-[11px] font-medium text-clinic-700;
+  }
+
+  .num-badge {
+    @apply inline-flex h-7 w-7 items-center justify-center rounded-full bg-ink-900 text-[11px] font-semibold text-bone-50 tabular-nums;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .grain {
+    background-image: radial-gradient(rgba(11, 31, 58, 0.04) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+}
